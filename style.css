@@ -1799,6 +1799,18 @@ footer {
   letter-spacing: 0.06em;
 }
 
+.status-alive {
+  color: #2ea043;
+}
+
+:root:not([data-theme="light"]) .status-alive {
+  color: #3fb950;
+}
+
+:root[data-theme="astro"] .status-alive {
+  color: #ff4b33;
+}
+
 .hosted.fork {
   margin-top: 1.4rem;
 }

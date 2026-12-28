@@ -135,7 +135,7 @@
           </div>
         </div>
         <figure class="hero-photo">
-          <p class="status-bubble">We live in a society exquisitely dependent on science and technology, in which hardly anyone knows anything about science and technology.</p>
+          <p class="status-bubble">…</p>
           <span class="frame">
             <span class="halo" aria-hidden="true"></span>
             <img src="../favicon.jpg?v=2" alt="Portrait of Gabriel" width="640" height="640" decoding="sync">
@@ -492,7 +492,7 @@
       <p class="hosted"><svg class="sicon" aria-hidden="true"><use href="../logos/icons.svg?v=5#eco"/></svg> Did you know? This website &amp; the olynthe domain are hosted by <a href="https://www.infomaniak.com/en/about">Infomaniak</a>: ecologically hosted in Switzerland // B Corp™ // carbon compensated 200%</p>
       <p class="hosted fork"><svg class="sicon" aria-hidden="true"><use href="../logos/icons.svg?v=5#waving_hand"/></svg> Fun fact: this UI takes its cues from <a href="https://m3.material.io">Material Design</a>. If you like this portfolio, fork <a href="https://github.com/Hiburger/portfolio">github.com/Hiburger/portfolio</a> and make it yours: same design, your info :)</p>
       <footer>
-        <p class="status">Status: I'm alive</p>
+        <p class="status">Status: <span class="status-alive">I'm alive</span></p>
         <span>I’ll always be there for you, but will you ?</span>
         <span>© 2048 Gabriel Paesano</span>
         <button type="button" class="repaint" id="repaint"><svg class="sicon" aria-hidden="true"><use href="../logos/icons.svg?v=5#format_paint"/></svg> repaint</button>
@@ -904,58 +904,6 @@
     (function () {
       var bubble = document.querySelector(".status-bubble");
       if (!bubble) return;
-      var SWAP_MS = 10000;
-      var lines = [
-        "We live in a society exquisitely dependent on science and technology, in which hardly anyone knows anything about science and technology.",
-        "Il me semble que ce qui se ressemble s'assemble",
-        "There is more happiness in giving than there is in receiving",
-        "hi.",
-        "great to see you",
-        "When the Last Tree Is Cut Down, the Last Fish Eaten, and the Last Stream Poisoned, You Will Realize That You Cannot Eat Money",
-        "Hellooo :)",
-        "I use arch btw",
-        "there's no place like 127.0.0.1",
-        "I shoot in M btw",
-        "i'm 56 years old they say",
-        "I try to live by the strongest values and morals",
-        "I like pasta",
-        "I use GrapheneOS btw",
-        "They want you to think everything's alright, that's not true.",
-        "There are numerous traps in our lives, we won't spot them all",
-        "I'm on my way",
-        "Il y a qqn???",
-        "I like round cats",
-        "J'aime les gros chats",
-        "Did you know this bubble updates itself?",
-        "You can trust me, always.",
-        "Tu peux me faire confiance",
-        "I'll always be there for you, but will you?",
-        "Please don't go.",
-        "Je suis là, moi.",
-        "i'm shy. sorry.",
-        "Burning tokens",
-        "Eating pasta",
-        "Greatest Technician That Ever Lived",
-        "Greatest Technician That Ever Lived (again)",
-        "I like animals!"
-        /* mixed languages on purpose — bubble lines are never translated */
-      ];
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var idx = Math.floor(Math.random() * lines.length);
-      bubble.textContent = lines[idx];
-      function apply(text) {
-        if (reduce) { bubble.textContent = text; return; }
-        bubble.classList.remove("is-in");
-        setTimeout(function () {
-          bubble.textContent = text;
-          bubble.classList.add("is-in");
-        }, 420);
-      }
-      function next() {
-        if (document.hidden || lines.length < 2) return;
-        idx = (idx + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
-        apply(lines[idx]);
-      }
       function show() { bubble.classList.add("is-in"); }
       var asked = null;
       try { asked = localStorage.getItem("accent-asked"); } catch (e) {}
@@ -965,7 +913,6 @@
       } else {
         setTimeout(show, 1400);
       }
-      setInterval(next, SWAP_MS);
     })();
   </script>
 
